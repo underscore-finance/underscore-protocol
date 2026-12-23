@@ -53,12 +53,17 @@ def setup_prices(mock_ripe, mock_green_token, mock_savings_green_token, mock_usd
 def usdc_wallet_with_funds(undy_levg_vault_usdc, mock_usdc, governance, switchboard_alpha):
     """Give USDC vault wallet some USDC"""
     amount = 10_000 * SIX_DECIMALS
+    prev_max_debt_ratio = undy_levg_vault_usdc.maxDebtRatio()
     mock_usdc.mint(undy_levg_vault_usdc.address, amount, sender=governance.address)
 
     # Set maxDebtRatio to 0 for unlimited borrowing in wallet action tests
     undy_levg_vault_usdc.setMaxDebtRatio(0, sender=switchboard_alpha.address)
 
-    return undy_levg_vault_usdc
+    yield undy_levg_vault_usdc
+
+    # The vault is session-scoped, so undo this or it leaks into other test files
+    mock_usdc.transfer(governance.address, amount, sender=undy_levg_vault_usdc.address)
+    undy_levg_vault_usdc.setMaxDebtRatio(prev_max_debt_ratio, sender=switchboard_alpha.address)
 
 
 @pytest.fixture(scope="module")
@@ -66,7 +71,9 @@ def cbbtc_wallet_with_funds(undy_levg_vault_cbbtc, mock_cbbtc, governance):
     """Give CBBTC vault wallet some CBBTC"""
     amount = 1 * EIGHT_DECIMALS  # 1 CBBTC
     mock_cbbtc.mint(undy_levg_vault_cbbtc.address, amount, sender=governance.address)
-    return undy_levg_vault_cbbtc
+    yield undy_levg_vault_cbbtc
+
+    mock_cbbtc.transfer(governance.address, amount, sender=undy_levg_vault_cbbtc.address)
 
 
 @pytest.fixture(scope="module")
@@ -79,4 +86,6 @@ def weth_wallet_with_funds(undy_levg_vault_weth, mock_weth, governance):
     mock_weth.deposit(value=amount, sender=governance.address)
     mock_weth.transfer(undy_levg_vault_weth.address, amount, sender=governance.address)
 
-    return undy_levg_vault_weth
+    yield undy_levg_vault_weth
+
+    mock_weth.transfer(governance.address, amount, sender=undy_levg_vault_weth.address)
