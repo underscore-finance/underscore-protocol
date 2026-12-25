@@ -1,0 +1,2020 @@
+{
+  "contracts": {
+    "AgentSenderWithdrawOnly": {
+      "address": "0x46d406dd9ec0006a14c97c01C46B83eA2A02f37e",
+      "abi": [
+        {
+          "name": "NonceIncremented",
+          "inputs": [
+            {
+              "name": "userWallet",
+              "type": "address",
+              "indexed": false
+            },
+            {
+              "name": "oldNonce",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newNonce",
+              "type": "uint256",
+              "indexed": false
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "name": "OwnershipChangeInitiated",
+          "inputs": [
+            {
+              "name": "prevOwner",
+              "type": "address",
+              "indexed": true
+            },
+            {
+              "name": "newOwner",
+              "type": "address",
+              "indexed": true
+            },
+            {
+              "name": "confirmBlock",
+              "type": "uint256",
+              "indexed": false
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "name": "OwnershipChangeConfirmed",
+          "inputs": [
+            {
+              "name": "prevOwner",
+              "type": "address",
+              "indexed": true
+            },
+            {
+              "name": "newOwner",
+              "type": "address",
+              "indexed": true
+            },
+            {
+              "name": "initiatedBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "confirmBlock",
+              "type": "uint256",
+              "indexed": false
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "name": "OwnershipChangeCancelled",
+          "inputs": [
+            {
+              "name": "cancelledOwner",
+              "type": "address",
+              "indexed": true
+            },
+            {
+              "name": "cancelledBy",
+              "type": "address",
+              "indexed": true
+            },
+            {
+              "name": "initiatedBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "confirmBlock",
+              "type": "uint256",
+              "indexed": false
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "name": "PendingOwnershipTimeLockCancelled",
+          "inputs": [
+            {
+              "name": "newTimeLock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "initiatedBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "confirmBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "cancelledBy",
+              "type": "address",
+              "indexed": true
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "name": "OwnershipTimeLockSet",
+          "inputs": [
+            {
+              "name": "numBlocks",
+              "type": "uint256",
+              "indexed": false
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "name": "PendingOwnershipTimeLockSet",
+          "inputs": [
+            {
+              "name": "newTimeLock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "initiatedBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "confirmBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "currentOwner",
+              "type": "address",
+              "indexed": true
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "name": "PendingOwnershipTimeLockConfirmed",
+          "inputs": [
+            {
+              "name": "oldTimeLock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newTimeLock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "initiatedBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "confirmBlock",
+              "type": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "confirmedBy",
+              "type": "address",
+              "indexed": true
+            }
+          ],
+          "anonymous": false,
+          "type": "event"
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "changeOwnership",
+          "inputs": [
+            {
+              "name": "_newOwner",
+              "type": "address"
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "confirmOwnershipChange",
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "cancelOwnershipChange",
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "hasPendingOwnerChange",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "setOwnershipTimeLock",
+          "inputs": [
+            {
+              "name": "_numBlocks",
+              "type": "uint256"
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "confirmPendingOwnershipTimeLock",
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "cancelPendingOwnershipTimeLock",
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "owner",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address"
+            }
+          ]
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "ownershipTimeLock",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "pendingOwner",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "newOwner",
+                  "type": "address"
+                },
+                {
+                  "name": "initiatedBlock",
+                  "type": "uint256"
+                },
+                {
+                  "name": "confirmBlock",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "pendingOwnershipTimeLock",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "newTimeLock",
+                  "type": "uint256"
+                },
+                {
+                  "name": "initiatedBlock",
+                  "type": "uint256"
+                },
+                {
+                  "name": "confirmBlock",
+                  "type": "uint256"
+                },
+                {
+                  "name": "currentOwner",
+                  "type": "address"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "MIN_OWNERSHIP_TIMELOCK",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "MAX_OWNERSHIP_TIMELOCK",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "transferFunds",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_recipient",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "transferFunds",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_recipient",
+              "type": "address"
+            },
+            {
+              "name": "_asset",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "transferFunds",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_recipient",
+              "type": "address"
+            },
+            {
+              "name": "_asset",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "transferFunds",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_recipient",
+              "type": "address"
+            },
+            {
+              "name": "_asset",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "withdrawFromYield",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_vaultToken",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "withdrawFromYield",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_vaultToken",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "withdrawFromYield",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_vaultToken",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "withdrawFromYield",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_vaultToken",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "removeCollateral",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_asset",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "removeCollateral",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_asset",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "removeCollateral",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_asset",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "removeCollateral",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_asset",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "repayDebt",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_paymentAsset",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "repayDebt",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_paymentAsset",
+              "type": "address"
+            },
+            {
+              "name": "_paymentAmount",
+              "type": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "repayDebt",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_paymentAsset",
+              "type": "address"
+            },
+            {
+              "name": "_paymentAmount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "repayDebt",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_paymentAsset",
+              "type": "address"
+            },
+            {
+              "name": "_paymentAmount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "deleverage",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_deleverageAssets",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "vaultId",
+                  "type": "uint256"
+                },
+                {
+                  "name": "asset",
+                  "type": "address"
+                },
+                {
+                  "name": "targetRepayAmount",
+                  "type": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "_autoDeleverageAmount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "deleverage",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_legoId",
+              "type": "uint256"
+            },
+            {
+              "name": "_deleverageAssets",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "vaultId",
+                  "type": "uint256"
+                },
+                {
+                  "name": "asset",
+                  "type": "address"
+                },
+                {
+                  "name": "targetRepayAmount",
+                  "type": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "_autoDeleverageAmount",
+              "type": "uint256"
+            },
+            {
+              "name": "_extraData",
+              "type": "bytes32"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "confirmWhitelistAddr",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_whitelistAddr",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "confirmWhitelistAddr",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_whitelistAddr",
+              "type": "address"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "claimAllLoot",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "claimAllLoot",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "claimRevShareAndBonusLoot",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "claimRevShareAndBonusLoot",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "claimDepositRewards",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "claimDepositRewards",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "canClaimLootFor",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "convertWethToEth",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "convertWethToEth",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "convertWethToEth",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "convertEthToWeth",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "convertEthToWeth",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "convertEthToWeth",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_amount",
+              "type": "uint256"
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "performBatchActions",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_instructions",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "usePrevAmountOut",
+                  "type": "bool"
+                },
+                {
+                  "name": "action",
+                  "type": "uint8"
+                },
+                {
+                  "name": "legoId",
+                  "type": "uint16"
+                },
+                {
+                  "name": "asset",
+                  "type": "address"
+                },
+                {
+                  "name": "target",
+                  "type": "address"
+                },
+                {
+                  "name": "amount",
+                  "type": "uint256"
+                },
+                {
+                  "name": "asset2",
+                  "type": "address"
+                },
+                {
+                  "name": "amount2",
+                  "type": "uint256"
+                },
+                {
+                  "name": "minOut1",
+                  "type": "uint256"
+                },
+                {
+                  "name": "minOut2",
+                  "type": "uint256"
+                },
+                {
+                  "name": "tickLower",
+                  "type": "int24"
+                },
+                {
+                  "name": "tickUpper",
+                  "type": "int24"
+                },
+                {
+                  "name": "extraData",
+                  "type": "bytes32"
+                },
+                {
+                  "name": "auxData",
+                  "type": "bytes32"
+                },
+                {
+                  "name": "swapInstructions",
+                  "type": "tuple[]",
+                  "components": [
+                    {
+                      "name": "legoId",
+                      "type": "uint256"
+                    },
+                    {
+                      "name": "amountIn",
+                      "type": "uint256"
+                    },
+                    {
+                      "name": "minAmountOut",
+                      "type": "uint256"
+                    },
+                    {
+                      "name": "tokenPath",
+                      "type": "address[]"
+                    },
+                    {
+                      "name": "poolPath",
+                      "type": "address[]"
+                    }
+                  ]
+                },
+                {
+                  "name": "proofs",
+                  "type": "bytes32[]"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "performBatchActions",
+          "inputs": [
+            {
+              "name": "_agentWrapper",
+              "type": "address"
+            },
+            {
+              "name": "_userWallet",
+              "type": "address"
+            },
+            {
+              "name": "_instructions",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "usePrevAmountOut",
+                  "type": "bool"
+                },
+                {
+                  "name": "action",
+                  "type": "uint8"
+                },
+                {
+                  "name": "legoId",
+                  "type": "uint16"
+                },
+                {
+                  "name": "asset",
+                  "type": "address"
+                },
+                {
+                  "name": "target",
+                  "type": "address"
+                },
+                {
+                  "name": "amount",
+                  "type": "uint256"
+                },
+                {
+                  "name": "asset2",
+                  "type": "address"
+                },
+                {
+                  "name": "amount2",
+                  "type": "uint256"
+                },
+                {
+                  "name": "minOut1",
+                  "type": "uint256"
+                },
+                {
+                  "name": "minOut2",
+                  "type": "uint256"
+                },
+                {
+                  "name": "tickLower",
+                  "type": "int24"
+                },
+                {
+                  "name": "tickUpper",
+                  "type": "int24"
+                },
+                {
+                  "name": "extraData",
+                  "type": "bytes32"
+                },
+                {
+                  "name": "auxData",
+                  "type": "bytes32"
+                },
+                {
+                  "name": "swapInstructions",
+                  "type": "tuple[]",
+                  "components": [
+                    {
+                      "name": "legoId",
+                      "type": "uint256"
+                    },
+                    {
+                      "name": "amountIn",
+                      "type": "uint256"
+                    },
+                    {
+                      "name": "minAmountOut",
+                      "type": "uint256"
+                    },
+                    {
+                      "name": "tokenPath",
+                      "type": "address[]"
+                    },
+                    {
+                      "name": "poolPath",
+                      "type": "address[]"
+                    }
+                  ]
+                },
+                {
+                  "name": "proofs",
+                  "type": "bytes32[]"
+                }
+              ]
+            },
+            {
+              "name": "_sig",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "signature",
+                  "type": "bytes"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint256"
+                },
+                {
+                  "name": "expiration",
+                  "type": "uint256"
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "function",
+          "name": "incrementNonce",
+          "inputs": [
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "getNonce",
+          "inputs": [
+            {
+              "name": "_userWallet",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "view",
+          "type": "function",
+          "name": "currentNonce",
+          "inputs": [
+            {
+              "name": "arg0",
+              "type": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256"
+            }
+          ]
+        },
+        {
+          "stateMutability": "nonpayable",
+          "type": "constructor",
+          "inputs": [
+            {
+              "name": "_undyHq",
+              "type": "address"
+            },
+            {
+              "name": "_owner",
+              "type": "address"
+            },
+            {
+              "name": "_minTimeLock",
+              "type": "uint256"
+            },
+            {
+              "name": "_maxTimeLock",
+              "type": "uint256"
+            }
+          ],
+          "outputs": []
+        }
+      ],
+      "solc_json": {
+        "language": "Vyper",
+        "sources": {
+          "contracts/modules/Ownership.vy": {
+            "content": "#     Underscore Protocol License: https://github.com/underscore-finance/underscore-protocol/blob/master/LICENSE.md\n\n# @version 0.4.3\n\ninterface MissionControl:\n    def canPerformSecurityAction(_addr: address) -> bool: view\n\ninterface UndyHq:\n    def getAddr(_regId: uint256) -> address: view\n\nstruct PendingOwnerChange:\n    newOwner: address\n    initiatedBlock: uint256\n    confirmBlock: uint256\n\nstruct PendingOwnershipTimeLock:\n    newTimeLock: uint256\n    initiatedBlock: uint256\n    confirmBlock: uint256\n    currentOwner: address\n\nevent OwnershipChangeInitiated:\n    prevOwner: indexed(address)\n    newOwner: indexed(address)\n    confirmBlock: uint256\n\nevent OwnershipChangeConfirmed:\n    prevOwner: indexed(address)\n    newOwner: indexed(address)\n    initiatedBlock: uint256\n    confirmBlock: uint256\n\nevent OwnershipChangeCancelled:\n    cancelledOwner: indexed(address)\n    cancelledBy: indexed(address)\n    initiatedBlock: uint256\n    confirmBlock: uint256\n\nevent OwnershipTimeLockSet:\n    numBlocks: uint256\n\nevent PendingOwnershipTimeLockSet:\n    newTimeLock: uint256\n    initiatedBlock: uint256\n    confirmBlock: uint256\n    currentOwner: indexed(address)\n\nevent PendingOwnershipTimeLockConfirmed:\n    oldTimeLock: uint256\n    newTimeLock: uint256\n    initiatedBlock: uint256\n    confirmBlock: uint256\n    confirmedBy: indexed(address)\n\nevent PendingOwnershipTimeLockCancelled:\n    newTimeLock: uint256\n    initiatedBlock: uint256\n    confirmBlock: uint256\n    cancelledBy: indexed(address)\n\n# core\nowner: public(address)\nownershipTimeLock: public(uint256)\n\n# pending owner change\npendingOwner: public(PendingOwnerChange)\npendingOwnershipTimeLock: public(PendingOwnershipTimeLock)\n\nUNDY_HQ_FOR_OWNERSHIP: immutable(address)\nMIN_OWNERSHIP_TIMELOCK: public(immutable(uint256))\nMAX_OWNERSHIP_TIMELOCK: public(immutable(uint256))\nMISSION_CONTROL_ID: constant(uint256) = 2\n\n\n@deploy\ndef __init__(\n    _undyHq: address,\n    _owner: address,\n    _minTimeLock: uint256,\n    _maxTimeLock: uint256,\n):\n    assert empty(address) not in [_undyHq, _owner] # dev: invalid addrs\n    UNDY_HQ_FOR_OWNERSHIP = _undyHq\n\n    # initial ownership\n    self.owner = _owner\n\n    # timelock\n    assert _minTimeLock != 0 and _minTimeLock < _maxTimeLock # dev: invalid delay\n    MIN_OWNERSHIP_TIMELOCK = _minTimeLock\n    MAX_OWNERSHIP_TIMELOCK = _maxTimeLock\n\n    self.ownershipTimeLock = _minTimeLock\n\n\n#############\n# Ownership #\n#############\n\n\n# change ownership\n\n\n@external\ndef changeOwnership(_newOwner: address):\n    currentOwner: address = self.owner\n    assert msg.sender == currentOwner # dev: no perms\n    assert _newOwner not in [empty(address), currentOwner] # dev: invalid new owner\n\n    confirmBlock: uint256 = block.number + self.ownershipTimeLock\n    self.pendingOwner = PendingOwnerChange(\n        newOwner = _newOwner,\n        initiatedBlock = block.number,\n        confirmBlock = confirmBlock,\n    )\n    log OwnershipChangeInitiated(prevOwner = currentOwner, newOwner = _newOwner, confirmBlock = confirmBlock)\n\n\n# confirm ownership change\n\n\n@external\ndef confirmOwnershipChange():\n    data: PendingOwnerChange = self.pendingOwner\n    assert data.newOwner != empty(address) # dev: no pending owner\n    assert data.confirmBlock != 0 and block.number >= data.confirmBlock # dev: time delay not reached\n    assert msg.sender == data.newOwner # dev: only new owner can confirm\n\n    prevOwner: address = self.owner\n    self.owner = data.newOwner\n    self.pendingOwner = empty(PendingOwnerChange)\n    log OwnershipChangeConfirmed(prevOwner = prevOwner, newOwner = data.newOwner, initiatedBlock = data.initiatedBlock, confirmBlock = data.confirmBlock)\n\n\n# cancel ownership change\n\n\n@external\ndef cancelOwnershipChange():\n    if msg.sender != self.owner:\n        assert self._canPerformSecurityAction(msg.sender) # dev: no perms\n\n    data: PendingOwnerChange = self.pendingOwner\n    assert data.confirmBlock != 0 # dev: no pending change\n    self.pendingOwner = empty(PendingOwnerChange)\n    log OwnershipChangeCancelled(cancelledOwner = data.newOwner, cancelledBy = msg.sender, initiatedBlock = data.initiatedBlock, confirmBlock = data.confirmBlock)\n\n\n@view\n@internal\ndef _canPerformSecurityAction(_addr: address) -> bool:\n    missionControl: address = staticcall UndyHq(UNDY_HQ_FOR_OWNERSHIP).getAddr(MISSION_CONTROL_ID)\n    if missionControl == empty(address):\n        return False\n    return staticcall MissionControl(missionControl).canPerformSecurityAction(_addr)\n\n\n#############\n# Utilities #\n#############\n\n\n@view\n@external\ndef hasPendingOwnerChange() -> bool:\n    return self._hasPendingOwnerChange()\n\n\n@view\n@internal\ndef _hasPendingOwnerChange() -> bool:\n    return self.pendingOwner.confirmBlock != 0\n\n\n#############\n# Time Lock #\n#############\n\n\n@external\ndef setOwnershipTimeLock(_numBlocks: uint256):\n    assert msg.sender == self.owner # dev: no perms\n    assert _numBlocks >= MIN_OWNERSHIP_TIMELOCK and _numBlocks <= MAX_OWNERSHIP_TIMELOCK # dev: invalid delay\n\n    currentTimeLock: uint256 = self.ownershipTimeLock\n    pending: PendingOwnershipTimeLock = self.pendingOwnershipTimeLock\n    hasPending: bool = pending.confirmBlock != 0\n\n    if _numBlocks >= currentTimeLock:\n        if _numBlocks == currentTimeLock:\n            return\n\n        if hasPending:\n            self.pendingOwnershipTimeLock = empty(PendingOwnershipTimeLock)\n            log PendingOwnershipTimeLockCancelled(\n                newTimeLock = pending.newTimeLock,\n                initiatedBlock = pending.initiatedBlock,\n                confirmBlock = pending.confirmBlock,\n                cancelledBy = msg.sender,\n            )\n\n        self.ownershipTimeLock = _numBlocks\n        log OwnershipTimeLockSet(numBlocks=_numBlocks)\n        return\n\n    assert not hasPending # dev: pending time lock already exists\n\n    confirmBlock: uint256 = block.number + currentTimeLock\n    self.pendingOwnershipTimeLock = PendingOwnershipTimeLock(\n        newTimeLock = _numBlocks,\n        initiatedBlock = block.number,\n        confirmBlock = confirmBlock,\n        currentOwner = self.owner,\n    )\n    log PendingOwnershipTimeLockSet(\n        newTimeLock = _numBlocks,\n        initiatedBlock = block.number,\n        confirmBlock = confirmBlock,\n        currentOwner = self.owner,\n    )\n\n\n@external\ndef confirmPendingOwnershipTimeLock():\n    assert msg.sender == self.owner # dev: no perms\n\n    pending: PendingOwnershipTimeLock = self.pendingOwnershipTimeLock\n    assert pending.confirmBlock != 0 # dev: no pending time lock\n    assert block.number >= pending.confirmBlock # dev: time delay not reached\n    assert pending.currentOwner == self.owner # dev: owner must match\n    assert pending.newTimeLock >= MIN_OWNERSHIP_TIMELOCK and pending.newTimeLock <= MAX_OWNERSHIP_TIMELOCK # dev: invalid delay\n\n    oldTimeLock: uint256 = self.ownershipTimeLock\n    self.ownershipTimeLock = pending.newTimeLock\n    self.pendingOwnershipTimeLock = empty(PendingOwnershipTimeLock)\n    log OwnershipTimeLockSet(numBlocks=pending.newTimeLock)\n    log PendingOwnershipTimeLockConfirmed(\n        oldTimeLock = oldTimeLock,\n        newTimeLock = pending.newTimeLock,\n        initiatedBlock = pending.initiatedBlock,\n        confirmBlock = pending.confirmBlock,\n        confirmedBy = msg.sender,\n    )\n\n\n@external\ndef cancelPendingOwnershipTimeLock():\n    if msg.sender != self.owner:\n        assert self._canPerformSecurityAction(msg.sender) # dev: no perms\n\n    pending: PendingOwnershipTimeLock = self.pendingOwnershipTimeLock\n    assert pending.confirmBlock != 0 # dev: no pending time lock\n    self.pendingOwnershipTimeLock = empty(PendingOwnershipTimeLock)\n    log PendingOwnershipTimeLockCancelled(\n        newTimeLock = pending.newTimeLock,\n        initiatedBlock = pending.initiatedBlock,\n        confirmBlock = pending.confirmBlock,\n        cancelledBy = msg.sender,\n    )\n",
+            "sha256sum": "d5543246b17df68e79a1a642d7ccc3f1582d05569c812d7fae209dda7085521a"
+          },
+          "interfaces/WalletStructs.vyi": {
+            "content": "# @version 0.4.3\n\nflag ActionType:\n    TRANSFER\n    EARN_DEPOSIT\n    EARN_WITHDRAW\n    EARN_REBALANCE\n    SWAP\n    MINT_REDEEM\n    CONFIRM_MINT_REDEEM\n    ADD_COLLATERAL\n    REMOVE_COLLATERAL\n    BORROW\n    REPAY_DEBT\n    REWARDS\n    ETH_TO_WETH\n    WETH_TO_ETH\n    ADD_LIQ\n    REMOVE_LIQ\n    ADD_LIQ_CONC\n    REMOVE_LIQ_CONC\n    PAY_CHEQUE\n\nMAX_DELEVERAGE_WALLET_ASSETS: constant(uint256) = 10\n\nstruct DeleverageAsset:\n    vaultId: uint256\n    asset: address\n    targetRepayAmount: uint256\n\nstruct WalletAssetData:\n    assetBalance: uint256\n    usdValue: uint256\n    isYieldAsset: bool\n    lastPricePerShare: uint256\n\nstruct ActionData:\n    ledger: address\n    missionControl: address\n    legoBook: address\n    hatchery: address\n    lootDistributor: address\n    appraiser: address\n    billing: address\n    vaultRegistry: address\n    wallet: address\n    walletConfig: address\n    walletOwner: address\n    inEjectMode: bool\n    isFrozen: bool\n    lastTotalUsdValue: uint256\n    signer: address\n    isManager: bool\n    legoId: uint256\n    legoAddr: address\n    eth: address\n    weth: address\n\nstruct MiniAddys:\n    ledger: address\n    missionControl: address\n    legoBook: address\n    appraiser: address\n",
+            "sha256sum": "5e90186d7e7ab11c6a1bf0f6bba8292f6d3f07fbade6c96da6a13babdf9e6805"
+          },
+          "interfaces/Wallet.vyi": {
+            "content": "# @version 0.4.3\n\nfrom interfaces import WalletStructs as ws\n\nMAX_DELEVERAGE_WALLET_ASSETS: constant(uint256) = 10\n\nstruct SwapInstruction:\n    legoId: uint256\n    amountIn: uint256\n    minAmountOut: uint256\n    tokenPath: DynArray[address, MAX_TOKEN_PATH]\n    poolPath: DynArray[address, MAX_TOKEN_PATH - 1]\n\nMAX_SWAP_INSTRUCTIONS: constant(uint256) = 5\nMAX_TOKEN_PATH: constant(uint256) = 5\nMAX_PROOFS: constant(uint256) = 25\n\n\n@view\n@external\ndef onERC721Received(_operator: address, _owner: address, _tokenId: uint256, _data: Bytes[1024]) -> bytes4:\n    ...\n\n\n##################\n# Transfer Funds #\n##################\n\n\n@external\ndef transferFunds(\n    _recipient: address,\n    _asset: address = empty(address),\n    _amount: uint256 = max_value(uint256),\n    _isCheque: bool = False,\n    _isSpecialTx: bool = False,\n) -> (uint256, uint256):\n    ...\n\n\n#########\n# Yield #\n#########\n\n\n# deposit\n\n\n@external\ndef depositForYield(\n    _legoId: uint256,\n    _asset: address,\n    _vaultAddr: address = empty(address),\n    _amount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, address, uint256, uint256):\n    ...\n\n\n# withdraw\n\n\n@external\ndef withdrawFromYield(\n    _legoId: uint256,\n    _vaultToken: address,\n    _amount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n    _isSpecialTx: bool = False,\n) -> (uint256, address, uint256, uint256):\n    ...\n\n\n# rebalance position\n\n\n@external\ndef rebalanceYieldPosition(\n    _fromLegoId: uint256,\n    _fromVaultToken: address,\n    _toLegoId: uint256,\n    _toVaultAddr: address = empty(address),\n    _fromVaultAmount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, address, uint256, uint256):\n    ...\n\n\n###################\n# Swap / Exchange #\n###################\n\n\n@external\ndef swapTokens(_instructions: DynArray[SwapInstruction, MAX_SWAP_INSTRUCTIONS]) -> (address, uint256, address, uint256, uint256):\n    ...\n\n\n# mint / redeem\n\n\n@external\ndef mintOrRedeemAsset(\n    _legoId: uint256,\n    _tokenIn: address,\n    _tokenOut: address,\n    _amountIn: uint256 = max_value(uint256),\n    _minAmountOut: uint256 = 0,\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, uint256, bool, uint256):\n    ...\n\n\n@external\ndef confirmMintOrRedeemAsset(\n    _legoId: uint256,\n    _tokenIn: address,\n    _tokenOut: address,\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, uint256):\n    ...\n\n\n###################\n# Debt Management #\n###################\n\n\n# add collateral\n\n\n@external\ndef addCollateral(\n    _legoId: uint256,\n    _asset: address,\n    _amount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, uint256):\n    ...\n\n\n# remove collateral\n\n\n@external\ndef removeCollateral(\n    _legoId: uint256,\n    _asset: address,\n    _amount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, uint256):\n    ...\n\n\n# borrow\n\n\n@external\ndef borrow(\n    _legoId: uint256,\n    _borrowAsset: address,\n    _amount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, uint256):\n    ...\n\n\n# repay debt\n\n\n@external\ndef repayDebt(\n    _legoId: uint256,\n    _paymentAsset: address,\n    _paymentAmount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n) -> (uint256, uint256):\n    ...\n\n\n@external\ndef deleverage(\n    _legoId: uint256,\n    _deleverageAssets: DynArray[ws.DeleverageAsset, MAX_DELEVERAGE_WALLET_ASSETS],\n    _autoDeleverageAmount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256):\n    ...\n\n\n#################\n# Claim Rewards #\n#################\n\n\n@external\ndef claimIncentives(\n    _legoId: uint256,\n    _rewardToken: address = empty(address),\n    _rewardAmount: uint256 = max_value(uint256),\n    _proofs: DynArray[bytes32, MAX_PROOFS] = [],\n) -> (uint256, uint256):\n    ...\n\n\n################\n# Wrapped ETH #\n################\n\n\n# eth -> weth\n\n\n@payable\n@external\ndef convertEthToWeth(_amount: uint256 = max_value(uint256)) -> (uint256, uint256):\n    ...\n\n\n# weth -> eth\n\n\n@external\ndef convertWethToEth(_amount: uint256 = max_value(uint256)) -> (uint256, uint256):\n    ...\n\n\n#################\n# Add Liquidity #\n#################\n\n\n# add / remove liquidity (simple)\n\n\n@external\ndef addLiquidity(\n    _legoId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _amountA: uint256,\n    _amountB: uint256,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _minLpAmount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256):\n    ...\n\n\n@external\ndef removeLiquidity(\n    _legoId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _lpToken: address,\n    _lpAmount: uint256,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256):\n    ...\n\n\n# add / remove liquidity (concentrated)\n\n\n@external\ndef addLiquidityConcentrated(\n    _legoId: uint256,\n    _nftAddr: address,\n    _nftTokenId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _amountA: uint256,\n    _amountB: uint256,\n    _tickLower: int24,\n    _tickUpper: int24,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256, uint256):\n    ...\n\n\n@external\ndef removeLiquidityConcentrated(\n    _legoId: uint256,\n    _nftAddr: address,\n    _nftTokenId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _liqToRemove: uint256,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256):\n    ...\n\n\n#############\n# Utilities #\n#############\n\n\n# recover nft\n\n\n@external\ndef recoverNft(_collection: address, _nftTokenId: uint256, _recipient: address):\n    ...\n",
+            "sha256sum": "d1cc8f884503acb9117df6d1daa4fe6d2a43448ba99431ad928905019b46d16d"
+          },
+          "interfaces/AgentWrapperInt.vyi": {
+            "content": "# @version 0.4.3\n\nfrom interfaces import Wallet\nfrom interfaces import WalletStructs as ws\n\nMAX_DELEVERAGE_WALLET_ASSETS: constant(uint256) = 10\n\n##################\n# Transfer Funds #\n##################\n\n@external\ndef transferFunds(\n    _userWallet: address,\n    _recipient: address,\n    _asset: address,\n    _amount: uint256,\n) -> (uint256, uint256):\n    ...\n\n@external\ndef createAndPayCheque(\n    _userWallet: address,\n    _recipient: address,\n    _asset: address,\n    _amount: uint256,\n) -> (uint256, uint256):\n    ...\n\n@external\ndef createCheque(\n    _userWallet: address,\n    _recipient: address,\n    _asset: address,\n    _amount: uint256,\n    _unlockNumBlocks: uint256,\n    _expiryNumBlocks: uint256,\n    _canManagerPay: bool,\n    _canBePulled: bool,\n) -> bool:\n    ...\n\n@external\ndef payCheque(\n    _userWallet: address,\n    _recipient: address,\n    _asset: address,\n    _amount: uint256,\n    _expectedCreationBlock: uint256,\n) -> (uint256, uint256):\n    ...\n\n#########\n# Yield #\n#########\n\n@external\ndef depositForYield(\n    _userWallet: address,\n    _legoId: uint256,\n    _asset: address,\n    _vaultAddr: address,\n    _amount: uint256,\n    _extraData: bytes32,\n) -> (uint256, address, uint256, uint256):\n    ...\n\n@external\ndef withdrawFromYield(\n    _userWallet: address,\n    _legoId: uint256,\n    _vaultToken: address,\n    _amount: uint256,\n    _extraData: bytes32,\n) -> (uint256, address, uint256, uint256):\n    ...\n\n@external\ndef rebalanceYieldPosition(\n    _userWallet: address,\n    _fromLegoId: uint256,\n    _fromVaultToken: address,\n    _toLegoId: uint256,\n    _toVaultAddr: address,\n    _fromVaultAmount: uint256,\n    _extraData: bytes32,\n) -> (uint256, address, uint256, uint256):\n    ...\n\n###################\n# Swap / Exchange #\n###################\n\n@external\ndef swapTokens(\n    _userWallet: address,\n    _swapInstructions: DynArray[Wallet.SwapInstruction, 5],\n) -> (address, uint256, address, uint256, uint256):\n    ...\n\n@external\ndef mintOrRedeemAsset(\n    _userWallet: address,\n    _legoId: uint256,\n    _tokenIn: address,\n    _tokenOut: address,\n    _amountIn: uint256,\n    _minAmountOut: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, bool, uint256):\n    ...\n\n@external\ndef confirmMintOrRedeemAsset(\n    _userWallet: address,\n    _legoId: uint256,\n    _tokenIn: address,\n    _tokenOut: address,\n    _extraData: bytes32,\n) -> (uint256, uint256):\n    ...\n\n###################\n# Debt Management #\n###################\n\n@external\ndef addCollateral(\n    _userWallet: address,\n    _legoId: uint256,\n    _asset: address,\n    _amount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256):\n    ...\n\n@external\ndef removeCollateral(\n    _userWallet: address,\n    _legoId: uint256,\n    _asset: address,\n    _amount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256):\n    ...\n\n@external\ndef borrow(\n    _userWallet: address,\n    _legoId: uint256,\n    _borrowAsset: address,\n    _amount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256):\n    ...\n\n@external\ndef repayDebt(\n    _userWallet: address,\n    _legoId: uint256,\n    _paymentAsset: address,\n    _paymentAmount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256):\n    ...\n\n@external\ndef deleverage(\n    _userWallet: address,\n    _legoId: uint256,\n    _deleverageAssets: DynArray[ws.DeleverageAsset, MAX_DELEVERAGE_WALLET_ASSETS],\n    _autoDeleverageAmount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256):\n    ...\n\n#################\n# Claim Rewards #\n#################\n\n@external\ndef claimIncentives(\n    _userWallet: address,\n    _legoId: uint256,\n    _rewardToken: address,\n    _rewardAmount: uint256,\n    _proofs: DynArray[bytes32, 25],\n) -> (uint256, uint256):\n    ...\n\n#############\n# Whitelist #\n#############\n\n@external\ndef confirmWhitelistAddr(_userWallet: address, _whitelistAddr: address) -> bool:\n    ...\n\n@external\ndef cancelPendingWhitelistAddr(_userWallet: address, _whitelistAddr: address) -> bool:\n    ...\n\n@external\ndef removeWhitelistAddr(_userWallet: address, _whitelistAddr: address) -> bool:\n    ...\n\n######################\n# Manager Self-Admin #\n######################\n\n@external\ndef removeSelfAsManager(_userWallet: address) -> bool:\n    ...\n\n###################\n# Protocol Claims #\n###################\n\n@external\ndef claimAllLoot(_userWallet: address) -> bool:\n    ...\n\n@external\ndef claimRevShareAndBonusLoot(_userWallet: address) -> uint256:\n    ...\n\n@external\ndef claimDepositRewards(_userWallet: address) -> uint256:\n    ...\n\n@view\n@external\ndef canClaimLootFor(_userWallet: address) -> bool:\n    ...\n\n###############\n# Wrapped ETH #\n###############\n\n@external\ndef convertWethToEth(_userWallet: address, _amount: uint256) -> (uint256, uint256):\n    ...\n\n@external\ndef convertEthToWeth(_userWallet: address, _amount: uint256) -> (uint256, uint256):\n    ...\n\n#############\n# Liquidity #\n#############\n\n@external\ndef addLiquidity(\n    _userWallet: address,\n    _legoId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _amountA: uint256,\n    _amountB: uint256,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _minLpAmount: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256):\n    ...\n\n@external\ndef removeLiquidity(\n    _userWallet: address,\n    _legoId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _lpToken: address,\n    _lpAmount: uint256,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256):\n    ...\n\n@external\ndef addLiquidityConcentrated(\n    _userWallet: address,\n    _legoId: uint256,\n    _nftAddr: address,\n    _nftTokenId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _amountA: uint256,\n    _amountB: uint256,\n    _tickLower: int24,\n    _tickUpper: int24,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256, uint256):\n    ...\n\n@external\ndef removeLiquidityConcentrated(\n    _userWallet: address,\n    _legoId: uint256,\n    _nftAddr: address,\n    _nftTokenId: uint256,\n    _pool: address,\n    _tokenA: address,\n    _tokenB: address,\n    _liqToRemove: uint256,\n    _minAmountA: uint256,\n    _minAmountB: uint256,\n    _extraData: bytes32,\n) -> (uint256, uint256, uint256, uint256):\n    ...\n\n#####################\n# Sender Management #\n#####################\n\n@view\n@external\ndef isSender(_address: address) -> bool:\n    ...\n\n@external\ndef addSender(_sender: address):\n    ...\n\n@external\ndef removeSender(_sender: address):\n    ...\n\n###################\n# Public Mappings #\n###################\n\n@view\n@external\ndef senders(arg0: uint256) -> address:\n    ...\n\n@view\n@external\ndef indexOfSender(arg0: address) -> uint256:\n    ...\n\n@view\n@external\ndef numSenders() -> uint256:\n    ...\n",
+            "sha256sum": "e99a124e1b7d8dbb1c759f572c6d3a97faa6e41c7491756cd7677bd93b587d0c"
+          },
+          "contracts/core/agent/AgentSenderWithdrawOnly.vy": {
+            "content": "#            _            _            _             _            _            _\n#           / /\\         /\\ \\         /\\ \\     _    /\\ \\         /\\ \\         /\\ \\\n#          / /  \\       /  \\ \\       /  \\ \\   /\\_\\ /  \\ \\____   /  \\ \\       /  \\ \\\n#         / / /\\ \\__   / /\\ \\ \\     / /\\ \\ \\_/ / // /\\ \\_____\\ / /\\ \\ \\     / /\\ \\ \\\n#        / / /\\ \\___\\ / / /\\ \\_\\   / / /\\ \\___/ // / /\\/___  // / /\\ \\_\\   / / /\\ \\_\\\n#        \\ \\ \\ \\/___// /_/_ \\/_/  / / /  \\/____// / /   / / // /_/_ \\/_/  / / /_/ / /\n#         \\ \\ \\     / /____/\\    / / /    / / // / /   / / // /____/\\    / / /__\\/ /\n#     _    \\ \\ \\   / /\\____\\/   / / /    / / // / /   / / // /\\____\\/   / / /_____/\n#    /_/\\__/ / /  / / /______  / / /    / / / \\ \\ \\__/ / // / /______  / / /\\ \\ \\\n#    \\ \\/___/ /  / / /_______\\/ / /    / / /   \\ \\___\\/ // / /_______\\/ / /  \\ \\ \\\n#     \\_____\\/   \\/__________/\\/_/     \\/_/     \\/_____/ \\/__________/\\/_/    \\_\\/\n#\n#     \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n#     \u2551  ** Agent Sender - Withdraw Only **                                      \u2551\n#     \u2551  Scoped drop-in sender for withdrawals and exit-only actions.            \u2551\n#     \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n#\n#     Underscore Protocol License: https://github.com/underscore-finance/underscore-protocol/blob/master/LICENSE.md\n\n# Drop-in ABI & EIP-712 variant of AgentSenderGeneric scoped strictly to withdraw-only / exit actions:\n#   \u2022 Allowed:\n#       - transferFunds (1) \u2014 HARD-GATED to wallet-whitelisted recipients only (blocks payees & non-whitelisted)\n#       - convertWethToEth (2), convertEthToWeth (3)\n#       - withdrawFromYield (11)\n#       - removeCollateral (41), repayDebt (43), deleverage (44/45)\n#       - confirmWhitelistAddr (60) \u2014 finishes owner-initiated pending whitelists after timelock\n#       - claimAllLoot (80), claimRevShareAndBonusLoot (81), claimDepositRewards (82), canClaimLootFor\n#       - performBatchActions (0) \u2014 restricted strictly to the allowed action codes above\n#   \u2022 Removed from bytecode (impossible to call):\n#       - All cheques: createAndPayCheque (4), createCheque (5), payCheque (6)\n#       - All swaps / mint-redeem: swapTokens (20), mintOrRedeemAsset (21), confirmMintOrRedeemAsset (22)\n#       - All yield deposits / rebalances: depositForYield (10), rebalanceYieldPosition (12)\n#       - All debt creation: addCollateral (40), borrow (42)\n#       - All liquidity operations (30-33), claimIncentives (50)\n#       - Whitelist cancel/remove (61-62), removeSelfAsManager (70)\n#       - All x402 / MPP payment paths\n\n# @version 0.4.3\n# pragma optimize codesize\n\ninitializes: ownership\nexports: ownership.__interface__\nimport contracts.modules.Ownership as ownership\n\nfrom interfaces import Wallet\nfrom interfaces import AgentWrapperInt\nfrom interfaces import WalletStructs as ws\n\ninterface UserWalletConfig:\n    def indexOfWhitelist(_addr: address) -> uint256: view\n\ninterface UserWallet:\n    def walletConfig() -> address: view\n\nstruct Signature:\n    signature: Bytes[65]\n    nonce: uint256\n    expiration: uint256\n\n# Exact same 16-field ActionInstruction layout as AgentSenderGeneric / UserWalletSignatureHelper\n# so existing EIP-712 hashes (UserWalletSignatureHelper.getBatchActionsHash) and SDK batch encoding work drop-in.\nstruct ActionInstruction:\n    usePrevAmountOut: bool     # Use output from previous instruction as amount\n    action: uint8              # Allowed: 1=transfer (whitelist-only), 2=weth2eth, 3=eth2weth, 11=withdrawYield, 41=removeCollat, 43=repayDebt, 60=confirmWhitelist, 80-82=loot\n    legoId: uint16             # Protocol/Lego ID\n    asset: address             # Primary asset/token (or vaultToken for withdrawals)\n    target: address            # Recipient / whitelist address\n    amount: uint256            # Primary amount (or max_value for \"all\")\n    asset2: address            # Unused in withdraw-only mode (kept for ABI / EIP-712 parity)\n    amount2: uint256           # Unused in withdraw-only mode (kept for ABI / EIP-712 parity)\n    minOut1: uint256           # Unused in withdraw-only mode (kept for ABI / EIP-712 parity)\n    minOut2: uint256           # Unused in withdraw-only mode (kept for ABI / EIP-712 parity)\n    tickLower: int24           # Unused in withdraw-only mode (kept for ABI / EIP-712 parity)\n    tickUpper: int24           # Unused in withdraw-only mode (kept for ABI / EIP-712 parity)\n    extraData: bytes32         # Protocol-specific extra data\n    auxData: bytes32           # Unused in withdraw-only mode (kept for ABI / EIP-712 parity)\n    swapInstructions: DynArray[Wallet.SwapInstruction, MAX_SWAP_INSTRUCTIONS]  # Unused (kept for ABI / EIP-712 parity)\n    proofs: DynArray[bytes32, MAX_PROOFS]  # Unused (kept for ABI / EIP-712 parity)\n\nevent NonceIncremented:\n    userWallet: address\n    oldNonce: uint256\n    newNonce: uint256\n\ncurrentNonce: public(HashMap[address, uint256])\n\nMAX_INSTRUCTIONS: constant(uint256) = 15\nMAX_SWAP_INSTRUCTIONS: constant(uint256) = 5\nMAX_PROOFS: constant(uint256) = 25\nMAX_DELEVERAGE_WALLET_ASSETS: constant(uint256) = 10\n\n# unified signature validation\nECRECOVER_PRECOMPILE: constant(address) = 0x0000000000000000000000000000000000000001\nSIG_PREFIX: constant(bytes32) = 0x1901000000000000000000000000000000000000000000000000000000000000\n\n\n@deploy\ndef __init__(\n    _undyHq: address,\n    _owner: address,\n    _minTimeLock: uint256,\n    _maxTimeLock: uint256,\n):\n    ownership.__init__(_undyHq, _owner, _minTimeLock, _maxTimeLock)\n\n\n##################\n# Transfer Funds #\n##################\n\n\n@view\n@internal\ndef _assertWhitelistedRecipient(_userWallet: address, _recipient: address):\n    assert _recipient != empty(address) # dev: invalid recipient\n    walletConfig: address = staticcall UserWallet(_userWallet).walletConfig()\n    assert walletConfig != empty(address) # dev: invalid wallet config\n    assert staticcall UserWalletConfig(walletConfig).indexOfWhitelist(_recipient) != 0 # dev: recipient not whitelisted\n\n\n@external\ndef transferFunds(\n    _agentWrapper: address,\n    _userWallet: address,\n    _recipient: address,\n    _asset: address = empty(address),\n    _amount: uint256 = max_value(uint256),\n    _sig: Signature = empty(Signature),\n) -> (uint256, uint256):\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(1, uint8), _agentWrapper, _userWallet, _recipient, _asset, _amount, _sig.nonce, _sig.expiration)), _sig)\n    self._assertWhitelistedRecipient(_userWallet, _recipient)\n    return extcall AgentWrapperInt(_agentWrapper).transferFunds(_userWallet, _recipient, _asset, _amount)\n\n\n#########\n# Yield #\n#########\n\n\n@external\ndef withdrawFromYield(\n    _agentWrapper: address,\n    _userWallet: address,\n    _legoId: uint256,\n    _vaultToken: address,\n    _amount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n    _sig: Signature = empty(Signature),\n) -> (uint256, address, uint256, uint256):\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(11, uint8), _agentWrapper, _userWallet, _legoId, _vaultToken, _amount, _extraData, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).withdrawFromYield(_userWallet, _legoId, _vaultToken, _amount, _extraData)\n\n\n#########################\n# Debt Exit             #\n#########################\n\n\n@external\ndef removeCollateral(\n    _agentWrapper: address,\n    _userWallet: address,\n    _legoId: uint256,\n    _asset: address,\n    _amount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n    _sig: Signature = empty(Signature),\n) -> (uint256, uint256):\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(41, uint8), _agentWrapper, _userWallet, _legoId, _asset, _amount, _extraData, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).removeCollateral(_userWallet, _legoId, _asset, _amount, _extraData)\n\n\n@external\ndef repayDebt(\n    _agentWrapper: address,\n    _userWallet: address,\n    _legoId: uint256,\n    _paymentAsset: address,\n    _paymentAmount: uint256 = max_value(uint256),\n    _extraData: bytes32 = empty(bytes32),\n    _sig: Signature = empty(Signature),\n) -> (uint256, uint256):\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(43, uint8), _agentWrapper, _userWallet, _legoId, _paymentAsset, _paymentAmount, _extraData, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).repayDebt(_userWallet, _legoId, _paymentAsset, _paymentAmount, _extraData)\n\n\n@external\ndef deleverage(\n    _agentWrapper: address,\n    _userWallet: address,\n    _legoId: uint256,\n    _deleverageAssets: DynArray[ws.DeleverageAsset, MAX_DELEVERAGE_WALLET_ASSETS],\n    _autoDeleverageAmount: uint256,\n    _extraData: bytes32,\n    _sig: Signature = empty(Signature),\n) -> (uint256, uint256):\n    isSpecific: bool = len(_deleverageAssets) != 0\n    isAuto: bool = _autoDeleverageAmount != 0\n    assert isSpecific != isAuto # dev: invalid mode\n\n    action: uint8 = convert(44, uint8)\n    if isAuto:\n        action = convert(45, uint8)\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(action, _agentWrapper, _userWallet, _legoId, _deleverageAssets, _autoDeleverageAmount, _extraData, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).deleverage(_userWallet, _legoId, _deleverageAssets, _autoDeleverageAmount, _extraData)\n\n\n#############\n# Whitelist #\n#############\n\n\n@external\ndef confirmWhitelistAddr(\n    _agentWrapper: address,\n    _userWallet: address,\n    _whitelistAddr: address,\n    _sig: Signature = empty(Signature),\n) -> bool:\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(60, uint8), _agentWrapper, _userWallet, _whitelistAddr, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).confirmWhitelistAddr(_userWallet, _whitelistAddr)\n\n\n###################\n# Protocol Claims #\n###################\n\n\n@external\ndef claimAllLoot(\n    _agentWrapper: address,\n    _userWallet: address,\n    _sig: Signature = empty(Signature),\n) -> bool:\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(80, uint8), _agentWrapper, _userWallet, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).claimAllLoot(_userWallet)\n\n\n@external\ndef claimRevShareAndBonusLoot(\n    _agentWrapper: address,\n    _userWallet: address,\n    _sig: Signature = empty(Signature),\n) -> uint256:\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(81, uint8), _agentWrapper, _userWallet, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).claimRevShareAndBonusLoot(_userWallet)\n\n\n@external\ndef claimDepositRewards(\n    _agentWrapper: address,\n    _userWallet: address,\n    _sig: Signature = empty(Signature),\n) -> uint256:\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(82, uint8), _agentWrapper, _userWallet, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).claimDepositRewards(_userWallet)\n\n\n@view\n@external\ndef canClaimLootFor(_agentWrapper: address, _userWallet: address) -> bool:\n    return staticcall AgentWrapperInt(_agentWrapper).canClaimLootFor(_userWallet)\n\n\n###############\n# Wrapped ETH #\n###############\n\n\n@external\ndef convertWethToEth(_agentWrapper: address, _userWallet: address, _amount: uint256 = max_value(uint256), _sig: Signature = empty(Signature)) -> (uint256, uint256):\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(2, uint8), _agentWrapper, _userWallet, _amount, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).convertWethToEth(_userWallet, _amount)\n\n\n@external\ndef convertEthToWeth(_agentWrapper: address, _userWallet: address, _amount: uint256 = max_value(uint256), _sig: Signature = empty(Signature)) -> (uint256, uint256):\n    self._authenticateAccess(_userWallet, keccak256(abi_encode(convert(3, uint8), _agentWrapper, _userWallet, _amount, _sig.nonce, _sig.expiration)), _sig)\n    return extcall AgentWrapperInt(_agentWrapper).convertEthToWeth(_userWallet, _amount)\n\n\n#################\n# Batch Actions #\n#################\n\n\n@external\ndef performBatchActions(\n    _agentWrapper: address,\n    _userWallet: address,\n    _instructions: DynArray[ActionInstruction, MAX_INSTRUCTIONS],\n    _sig: Signature = empty(Signature),\n) -> bool:\n    assert len(_instructions) > 0 # dev: no instructions\n    messageHash: bytes32 = keccak256(abi_encode(convert(0, uint8), _agentWrapper, _userWallet, _instructions, _sig.nonce, _sig.expiration))\n    self._authenticateAccess(_userWallet, messageHash, _sig)\n\n    prevAmountReceived: uint256 = 0\n    for instruction: ActionInstruction in _instructions:\n        prevAmountReceived = self._executeAction(_agentWrapper, _userWallet, instruction, prevAmountReceived)\n\n    return True\n\n\n@internal\ndef _executeAction(_agentWrapper: address, _userWallet: address, instruction: ActionInstruction, _prevAmount: uint256) -> uint256:\n    nextAmount: uint256 = instruction.amount\n    if instruction.usePrevAmountOut and _prevAmount != 0:\n        nextAmount = _prevAmount\n\n    txUsdValue: uint256 = 0\n\n    # transfer funds (strictly whitelisted recipients only)\n    if instruction.action == 1:\n        self._assertWhitelistedRecipient(_userWallet, instruction.target)\n        nextAmount, txUsdValue = extcall AgentWrapperInt(_agentWrapper).transferFunds(_userWallet, instruction.target, instruction.asset, nextAmount)\n        return nextAmount\n\n    # convert weth to eth\n    elif instruction.action == 2:\n        nextAmount, txUsdValue = extcall AgentWrapperInt(_agentWrapper).convertWethToEth(_userWallet, nextAmount)\n        return nextAmount\n\n    # convert eth to weth\n    elif instruction.action == 3:\n        nextAmount, txUsdValue = extcall AgentWrapperInt(_agentWrapper).convertEthToWeth(_userWallet, nextAmount)\n        return nextAmount\n\n    # withdraw from yield\n    elif instruction.action == 11:\n        underlyingAmount: uint256 = 0\n        underlyingToken: address = empty(address)\n        underlyingAmount, underlyingToken, nextAmount, txUsdValue = extcall AgentWrapperInt(_agentWrapper).withdrawFromYield(_userWallet, convert(instruction.legoId, uint256), instruction.asset, nextAmount, instruction.extraData)\n        return nextAmount\n\n    # remove collateral\n    elif instruction.action == 41:\n        nextAmount, txUsdValue = extcall AgentWrapperInt(_agentWrapper).removeCollateral(_userWallet, convert(instruction.legoId, uint256), instruction.asset, nextAmount, instruction.extraData)\n        return nextAmount\n\n    # repay debt\n    elif instruction.action == 43:\n        nextAmount, txUsdValue = extcall AgentWrapperInt(_agentWrapper).repayDebt(_userWallet, convert(instruction.legoId, uint256), instruction.asset, nextAmount, instruction.extraData)\n        return nextAmount\n\n    # confirm whitelist addr\n    elif instruction.action == 60:\n        assert not instruction.usePrevAmountOut # dev: cannot use prev amount\n        extcall AgentWrapperInt(_agentWrapper).confirmWhitelistAddr(_userWallet, instruction.target)\n        return 0\n\n    # claim all loot\n    elif instruction.action == 80:\n        assert not instruction.usePrevAmountOut # dev: cannot use prev amount\n        success: bool = extcall AgentWrapperInt(_agentWrapper).claimAllLoot(_userWallet)\n        return convert(success, uint256)\n\n    # claim rev-share and bonus loot\n    elif instruction.action == 81:\n        assert not instruction.usePrevAmountOut # dev: cannot use prev amount\n        return extcall AgentWrapperInt(_agentWrapper).claimRevShareAndBonusLoot(_userWallet)\n\n    # claim deposit rewards\n    elif instruction.action == 82:\n        assert not instruction.usePrevAmountOut # dev: cannot use prev amount\n        return extcall AgentWrapperInt(_agentWrapper).claimDepositRewards(_userWallet)\n\n    else:\n        raise \"Invalid action\"\n\n\n##################\n# Authentication #\n##################\n\n\n@internal\ndef _authenticateAccess(_userWallet: address, _messageHash: bytes32, _sig: Signature):\n    owner: address = ownership.owner\n    if msg.sender != owner:\n        # check expiration first to prevent DoS\n        assert _sig.expiration >= block.timestamp # dev: signature expired\n\n        # check nonce is valid\n        assert _sig.nonce == self.currentNonce[_userWallet] # dev: invalid nonce\n\n        # verify signature and check it's from owner\n        signer: address = self._verify(_messageHash, _sig)\n        assert signer == owner # dev: invalid signer\n\n        # increment nonce for next use\n        self._incrementNonce(_userWallet)\n    else:\n        assert _sig.signature == empty(Bytes[65]) # dev: must be empty\n        assert _sig.nonce == 0 # dev: must be 0\n        assert _sig.expiration == 0 # dev: must be 0\n\n\n@view\n@internal\ndef _verify(_messageHash: bytes32, _sig: Signature) -> address:\n    # extract signature components\n    r: bytes32 = convert(slice(_sig.signature, 0, 32), bytes32)\n    s: bytes32 = convert(slice(_sig.signature, 32, 32), bytes32)\n    v: uint8 = convert(slice(_sig.signature, 64, 1), uint8)\n\n    # validate v parameter (27 or 28)\n    if v < 27:\n        v = v + 27\n    assert v == 27 or v == 28 # dev: invalid v parameter\n\n    # prevent signature malleability by ensuring s is in lower half of curve order\n    s_uint: uint256 = convert(s, uint256)\n    assert s_uint != 0 # dev: invalid s value (zero)\n    assert s_uint <= convert(0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0, uint256) # dev: invalid s value\n\n    # create digest with EIP-712\n    digest: bytes32 = keccak256(concat(SIG_PREFIX, self._domainSeparator(), _messageHash))\n\n    # call ecrecover precompile\n    result: Bytes[32] = raw_call(\n        ECRECOVER_PRECOMPILE,\n        abi_encode(digest, v, r, s),\n        max_outsize=32,\n        is_static_call=True\n    )\n\n    # return recovered address or empty if failed\n    if len(result) != 32:\n        return empty(address)\n\n    recovered: address = abi_decode(result, address)\n    assert recovered != empty(address) # dev: signature recovery failed\n    return recovered\n\n\n@view\n@internal\ndef _domainSeparator() -> bytes32:\n    return keccak256(abi_encode(\n        keccak256('EIP712Domain(string name,uint256 chainId,address verifyingContract)'),\n        keccak256('UnderscoreAgent'),\n        chain.id,\n        self\n    ))\n\n\n@external\ndef incrementNonce(_userWallet: address):\n    assert msg.sender == ownership.owner # dev: no perms\n    self._incrementNonce(_userWallet)\n\n\n@internal\ndef _incrementNonce(_userWallet: address):\n    oldNonce: uint256 = self.currentNonce[_userWallet]\n    self.currentNonce[_userWallet] = oldNonce + 1\n    log NonceIncremented(userWallet=_userWallet, oldNonce=oldNonce, newNonce=oldNonce + 1)\n\n\n@view\n@external\ndef getNonce(_userWallet: address) -> uint256:\n    return self.currentNonce[_userWallet]\n",
+            "sha256sum": "0f076d4f09716c32332fa16b9f22a5a2b8273b9d8a549852ef344884703313b1"
+          }
+        },
+        "settings": {
+          "outputSelection": {
+            "contracts/core/agent/AgentSenderWithdrawOnly.vy": [
+              "*"
+            ]
+          },
+          "search_paths": [
+            "."
+          ]
+        },
+        "compiler_version": "v0.4.3+commit.bff19ea2",
+        "integrity": "89f578de0a9c6c2845b2cad809d6440d9e7f3c638fe802781e80810f8ffecea5"
+      },
+      "args": "00000000000000000000000044cf3c4f000dfd76a35d03298049d37be688d6f9000000000000000000000000f1a77e89a38843e95a1634a4eb16854d48d29709000000000000000000000000000000000000000000000000000000000000a8c0000000000000000000000000000000000000000000000000000000000013c680",
+      "file": "contracts/core/agent/AgentSenderWithdrawOnly.vy"
+    }
+  }
+}
